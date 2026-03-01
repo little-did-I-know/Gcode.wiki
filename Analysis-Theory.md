@@ -1,8 +1,8 @@
 # Analysis Theory
 
-Technical documentation of the analysis models used by the G-Code Modifier. Each section begins with a conceptual overview followed by the detailed math.
+This page covers the math and algorithms behind the analysis engines. For usage instructions, see the [Analysis page](Analysis).
 
-For usage instructions, see the [User Guide](User-Guide#analysis).
+Technical documentation of the analysis models used by the G-Code Modifier. Each section begins with a conceptual overview followed by the detailed math.
 
 ## Table of Contents
 
@@ -509,3 +509,7 @@ If no material is selected, the analyzer infers it from G-code:
 1. Look for `; filament_type = <material>` comment
 2. If not found, check hotend temperature: ≥ 230°C → PETG, else PLA
 3. Default: PLA
+
+---
+
+← [Reference](Reference) | [Home](Home) →
