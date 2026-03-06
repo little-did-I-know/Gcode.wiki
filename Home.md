@@ -29,6 +29,7 @@ A browser-based G-code editor and 3D print analyzer. Inspect layers, simulate pr
 | **[Analysis](Analysis)** | Thermal, structural, and motion analysis with overlay modes |
 | **[Advanced Features](Advanced-Features)** | Hole detection, edit mode, material profiles |
 | **[Reference](Reference)** | Keyboard shortcuts, firmware profiles, G-code commands |
+| **[G-code Reference](G-code-Reference)** | Complete G-code command reference with firmware-specific sections |
 | **[Analysis Theory](Analysis-Theory)** | Deep technical documentation of the analysis models |
 
 ---

@@ -13,6 +13,7 @@
 
 **Reference**
 - [Shortcuts & Commands](Reference)
+- [G-code Reference](G-code-Reference)
 - [Analysis Theory](Analysis-Theory)
 
 ---
