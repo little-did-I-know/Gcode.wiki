@@ -46,7 +46,7 @@ Select your firmware from the dropdown at the top of the app.
 
 ### Firmware Notes
 
-- **Bambu Lab**: `M400 U1` is the recommended pause command. `M1020 S<slot>` triggers AMS filament changes (slot 0-3).
+- **Bambu Lab**: `M400 U1` is the recommended pause command. `M1020 S<slot>` triggers AMS filament changes (slot 0-3). H2C/H2D models add Vortex tool changer commands (M640.*), safety detection scans (M972), and toolhead offset calibration (M1012.*, G383.*).
 - **Klipper**: `PAUSE` requires a `[pause_resume]` section in `printer.cfg`. Custom macros can extend pause behavior.
 - **Marlin**: `M0` requires `EMERGENCY_PARSER` or LCD for user resume. `M600` requires `ADVANCED_PAUSE_FEATURE` enabled in firmware.
 - **RepRapFirmware**: `M226` triggers `pause.g` macro on the SD card. `M600` triggers `filament-change.g`.
@@ -62,6 +62,26 @@ The Reference tab in the app (key **7**) contains 42 G-code commands with descri
 ![Reference search](https://raw.githubusercontent.com/little-did-I-know/Gcode/master/screenshots/13-reference-search.png)
 
 Use the search bar to filter commands by name, code, or description.
+
+### Bambu Lab Proprietary Commands
+
+The app recognizes 90+ Bambu Lab proprietary G-code commands that are not part of standard Marlin/Klipper/RepRap. These are automatically decoded in the code view when a Bambu-sliced file is loaded.
+
+**Command families:**
+
+| Family | Commands | Purpose |
+|--------|----------|---------|
+| **AMS & Filament** | M620.*, M621, M628, M629, M630, M632, M633 | AMS filament selection, flushing, nozzle changes |
+| **Conditional Logic** | M622, M622.1, M623 | If/else blocks controlled by system flags |
+| **System & Display** | M1002, M1003, M1006, M1007, M73 | UI state, sound, progress, power loss recovery |
+| **Camera & Lidar** | M960, M970.*, M971, M9711, M972, M974, M976, M977 | Laser/LED, scanning, timelapse, safety detection |
+| **Calibration** | M975, M981, M982.2, M983.*, M984, M9833, M993 | Vibration suppression, extrusion compensation, spaghetti detection |
+| **Tool Changer** | M640.*, M641, M1009, M1012.*, M1026 | Vortex tool change, position calibration (H2C/H2D) |
+| **Extended Motion** | G29.*, G28.14, G28.140, G380, G383.*, G387, G39.*, G392 | ABL variants, toolhead offset calibration, detection scans |
+| **Wipe & Positioning** | G150.* | Nozzle wipe station movements (H2 series) |
+| **Exclude Object** | M624, M625 | Per-object print cancellation |
+
+See [docs/bambu-gcode-reference.md](../docs/bambu-gcode-reference.md) for the full reference with parameters, examples, and confidence tags.
 
 ---
 
